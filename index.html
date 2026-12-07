@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xadrez Review</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>♞ Xadrez Review</h1><div id="userbar"></div></header>
+<main class="wrap">
+  <section>
+    <div id="board"></div>
+    <div class="row">
+      <button id="first">⏮</button><button id="prev">◀</button><button id="next">▶</button><button id="last">⏭</button>
+      <button id="flip">Virar</button>
+    </div>
+    <svg id="graph" viewBox="0 0 300 70"></svg>
+  </section>
+  <aside class="side">
+    <div class="card" id="authCard">
+      <h3>Conta</h3>
+      <div class="row">
+        <input id="email" type="email" placeholder="email" autocomplete="email">
+        <input id="pass" type="password" placeholder="senha (mín. 6)" autocomplete="current-password">
+      </div>
+      <div class="row"><button class="p" id="login">Entrar</button><button id="signup">Criar conta</button></div>
+      <small id="authMsg">Entre para salvar e revisar suas partidas.</small>
+    </div>
+    <div class="card">
+      <h3>Jogar contra o Stockfish</h3>
+      <div class="row">
+        <select id="color"><option value="w">Brancas</option><option value="b">Pretas</option></select>
+        <select id="lvl"><option value="2">Iniciante</option><option value="8" selected>Médio</option><option value="14">Forte</option><option value="20">Máximo</option></select>
+        <button class="p" id="new">Nova partida</button>
+      </div>
+      <p id="status">Clique em "Nova partida".</p>
+    </div>
+    <div class="card">
+      <h3>Lances</h3>
+      <div id="moves"></div>
+      <div class="row"><button id="resign">Desistir</button><button id="review" class="p">Revisar</button></div>
+      <p id="rev"></p>
+    </div>
+    <div class="card">
+      <h3>Minhas partidas</h3>
+      <div id="games"><small>Entre na sua conta para ver o histórico.</small></div>
+    </div>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
